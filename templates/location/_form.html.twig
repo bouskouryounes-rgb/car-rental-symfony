@@ -1,0 +1,8 @@
+{{ form_start(form) }}
+    <div class="row gy-3">
+        {{ form_widget(form) }}
+    </div>
+    <div class="mt-4 pt-3 border-top">
+        <button class="btn btn-accent">{{ button_label|default('Save') }}</button>
+    </div>
+{{ form_end(form) }}

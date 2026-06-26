@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Rental - AutoSym{% endblock %}
+
+{% block body %}
+<section class="page-section-sm">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb-nav mb-2">
+                <a href="{{ path('app_rental_index') }}">My rentals</a>
+                <span class="text-muted mx-1">/</span>
+                <a href="{{ path('app_rental_show', {'id': rental.id}) }}">Rental #{{ rental.id }}</a>
+                <span class="text-muted mx-1">/</span>
+                <span class="text-dark">Edit</span>
+            </div>
+            <h1 class="section-title mb-2">Edit rental</h1>
+            <p class="section-subtitle mb-0">
+                Update the rental details below.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="admin-form-card">
+                    {{ include('rental/_form.html.twig', {'button_label': 'Update'}) }}
+                </div>
+                <div class="mt-3 d-flex flex-wrap align-items-center gap-3">
+                    <a href="{{ path('app_rental_show', {'id': rental.id}) }}" class="btn btn-sm btn-outline-secondary">
+                        ← Back to details
+                    </a>
+                    {{ include('rental/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

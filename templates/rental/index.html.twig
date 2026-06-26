@@ -1,0 +1,149 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}My Rentals - AutoSym{% endblock %}
+
+{% block body %}
+<section class="page-section-sm">
+    <div class="container">
+        <div class="page-header d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+                <h1 class="section-title mb-2">My rentals</h1>
+                <p class="section-subtitle mb-0">
+                    Track upcoming trips, active bookings, and past rentals in one place.
+                </p>
+            </div>
+            <div>
+                <a href="{{ path('app_rental_new') }}" class="btn btn-accent">
+                    + New rental
+                </a>
+            </div>
+        </div>
+
+        {% if rentals is not empty %}
+            <div class="row g-4">
+                {% for rental in rentals %}
+                    {% set nowTs = 'now'|date('U') %}
+                    {% set startTs = rental.startDate ? rental.startDate|date('U') : 0 %}
+                    {% set endTs = rental.endDate ? rental.endDate|date('U') : 0 %}
+                    {% set statusLower = rental.status ? rental.status|lower : '' %}
+
+                    {% if statusLower in ['cancelled', 'canceled'] %}
+                        {% set statusLabel = rental.status %}
+                        {% set statusClass = 'status-cancelled' %}
+                    {% elseif statusLower in ['completed', 'done', 'finished'] %}
+                        {% set statusLabel = rental.status %}
+                        {% set statusClass = 'status-completed' %}
+                    {% elseif statusLower in ['active', 'ongoing', 'in progress'] %}
+                        {% set statusLabel = rental.status %}
+                        {% set statusClass = 'status-active' %}
+                    {% elseif statusLower in ['upcoming', 'pending', 'confirmed'] %}
+                        {% set statusLabel = rental.status %}
+                        {% set statusClass = 'status-upcoming' %}
+                    {% elseif rental.status %}
+                        {% set statusLabel = rental.status %}
+                        {% set statusClass = 'status-upcoming' %}
+                    {% elseif endTs > 0 and endTs < nowTs %}
+                        {% set statusLabel = 'Completed' %}
+                        {% set statusClass = 'status-completed' %}
+                    {% elseif startTs > nowTs %}
+                        {% set statusLabel = 'Upcoming' %}
+                        {% set statusClass = 'status-upcoming' %}
+                    {% else %}
+                        {% set statusLabel = 'Active' %}
+                        {% set statusClass = 'status-active' %}
+                    {% endif %}
+
+                    <div class="col-md-6 col-xl-4">
+                        <article class="rental-card h-100">
+                            {% if rental.car %}
+                                <div class="position-relative">
+                                    <img src="{{ rental.car.image ?? 'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800' }}"
+                                         alt="{{ rental.car.brand ~ ' ' ~ rental.car.model }}"
+                                         class="w-100"
+                                         style="height: 160px; object-fit: cover;">
+                                    <span class="status-badge {{ statusClass }} position-absolute top-0 end-0 m-3">
+                                        {{ statusLabel }}
+                                    </span>
+                                </div>
+                            {% endif %}
+
+                            <div class="p-3 p-md-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                                    <div>
+                                        {% if rental.car %}
+                                            <h5 class="mb-1">{{ rental.car.brand }} {{ rental.car.model }}</h5>
+                                            <div class="small text-secondary">
+                                                {{ rental.car.year }} • {{ rental.car.gearbox }} • {{ rental.car.fuel }}
+                                            </div>
+                                        {% else %}
+                                            <h5 class="mb-1">Rental #{{ rental.id }}</h5>
+                                        {% endif %}
+                                    </div>
+                                    {% if not rental.car %}
+                                        <span class="status-badge {{ statusClass }}">{{ statusLabel }}</span>
+                                    {% endif %}
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-6">
+                                        <div class="detail-label">Pickup</div>
+                                        <div class="detail-value small">
+                                            {{ rental.startDate ? rental.startDate|date('M j, Y') : '—' }}
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="detail-label">Return</div>
+                                        <div class="detail-value small">
+                                            {{ rental.endDate ? rental.endDate|date('M j, Y') : '—' }}
+                                        </div>
+                                    </div>
+                                    {% if rental.car and rental.car.location %}
+                                        <div class="col-12">
+                                            <div class="detail-label">Pickup location</div>
+                                            <div class="detail-value small">{{ rental.car.location.name }}</div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-3 border-top">
+                                    <div>
+                                        <div class="detail-label mb-0">Total price</div>
+                                        <div class="car-card-price">
+                                            {{ rental.totalPrice }} <span>MAD</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ path('app_rental_show', {'id': rental.id}) }}"
+                                           class="btn btn-sm btn-accent">
+                                            Details
+                                        </a>
+                                        <a href="{{ path('app_rental_edit', {'id': rental.id}) }}"
+                                           class="btn btn-sm btn-accent-outline">
+                                            Edit
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="content-card text-center py-5">
+                <h5 class="mb-2">No rentals yet</h5>
+                <p class="text-secondary mb-4">
+                    Browse our fleet and create your first booking to see it here.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href="{{ path('app_car_catalog') }}" class="btn btn-accent">
+                        Browse cars
+                    </a>
+                    <a href="{{ path('app_rental_new') }}" class="btn btn-accent-outline">
+                        Create rental
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

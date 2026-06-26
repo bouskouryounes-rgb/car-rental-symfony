@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Location - Admin{% endblock %}
+
+{% block body %}
+<section class="admin-section">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb-nav mb-2">
+                <a href="{{ path('app_location_index') }}">Locations</a>
+                <span class="text-muted mx-1">/</span>
+                <span class="text-dark">New</span>
+            </div>
+            <h1 class="section-title mb-2">Create new location</h1>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="admin-form-card">
+                    {{ include('location/_form.html.twig') }}
+                </div>
+                <div class="mt-3">
+                    <a href="{{ path('app_location_index') }}" class="btn btn-sm btn-outline-secondary">← Back to list</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

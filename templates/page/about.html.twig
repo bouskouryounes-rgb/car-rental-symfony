@@ -1,0 +1,78 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About AutoSym - Premium Car Rentals in Morocco{% endblock %}
+
+{% block body %}
+<section class="page-section-sm">
+    <div class="container">
+        <div class="page-header text-center mx-auto" style="max-width: 42rem;">
+            <h1 class="section-title mb-3">About AutoSym</h1>
+            <p class="section-subtitle">
+                We believe renting a car in Morocco should feel effortless — clear pricing,
+                premium vehicles, and local support you can count on.
+            </p>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-lg-6">
+                <div class="content-card h-100">
+                    <h2 class="h5 mb-3">Our story</h2>
+                    <p class="text-secondary mb-3">
+                        AutoSym was founded with a simple idea: travelers deserve the same level of
+                        service and transparency they expect at home, wherever they land in Morocco.
+                    </p>
+                    <p class="text-secondary mb-0">
+                        From business trips in Casablanca to weekend escapes in Marrakech, we curate
+                        a fleet of well-maintained cars — city compacts, comfortable sedans, and spacious
+                        SUVs — all with upfront daily rates in MAD and no hidden fees at pickup.
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="content-card h-100">
+                    <h2 class="h5 mb-3">What we stand for</h2>
+                    <ul class="list-unstyled mb-0">
+                        <li class="trust-item mb-3">
+                            <div class="trust-icon">✓</div>
+                            <div>
+                                <strong>Transparency</strong>
+                                <p class="small text-secondary mb-0">Daily rates include taxes and basic insurance — what you see is what you pay.</p>
+                            </div>
+                        </li>
+                        <li class="trust-item mb-3">
+                            <div class="trust-icon">★</div>
+                            <div>
+                                <strong>Quality</strong>
+                                <p class="small text-secondary mb-0">Every vehicle is inspected and cleaned before each rental.</p>
+                            </div>
+                        </li>
+                        <li class="trust-item">
+                            <div class="trust-icon">24</div>
+                            <div>
+                                <strong>Local support</strong>
+                                <p class="small text-secondary mb-0">Our Morocco-based team is available around the clock for changes and emergencies.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-card text-center py-5">
+            <h2 class="h5 mb-3">Ready to hit the road?</h2>
+            <p class="text-secondary mb-4 mx-auto" style="max-width: 32rem;">
+                Browse our fleet and book in minutes. Pick up at airports and city centers
+                across Casablanca, Marrakech, Rabat, and Tangier.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{{ path('app_car_catalog') }}" class="btn btn-accent">
+                    Browse cars
+                </a>
+                <a href="/contact" class="btn btn-accent-outline">
+                    Contact us
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

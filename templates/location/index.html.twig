@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Locations - Admin{% endblock %}
+
+{% block body %}
+<section class="admin-section">
+    <div class="container">
+        <div class="page-header d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+                <h1 class="section-title mb-2">Locations</h1>
+                <p class="section-subtitle mb-0">Manage pickup and drop-off points.</p>
+            </div>
+            <a href="{{ path('app_location_new') }}" class="btn btn-accent btn-sm">+ Add location</a>
+        </div>
+
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>City</th>
+                            <th>Type</th>
+                            <th>Address</th>
+                            <th>Code</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for location in locations %}
+                        <tr>
+                            <td>{{ location.id }}</td>
+                            <td>{{ location.name }}</td>
+                            <td>{{ location.city }}</td>
+                            <td>{{ location.type }}</td>
+                            <td>{{ location.address }}</td>
+                            <td>{{ location.code }}</td>
+                            <td class="admin-actions">
+                                <a href="{{ path('app_location_show', {'id': location.id}) }}" class="text-primary">Show</a>
+                                <a href="{{ path('app_location_edit', {'id': location.id}) }}" class="text-secondary">Edit</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="text-center text-secondary py-4">No records found</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cars - Admin{% endblock %}
+
+{% block body %}
+<section class="admin-section">
+    <div class="container">
+        <div class="page-header d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+                <h1 class="section-title mb-2">Cars</h1>
+                <p class="section-subtitle mb-0">Manage your fleet inventory.</p>
+            </div>
+            <a href="{{ path('app_car_new') }}" class="btn btn-accent btn-sm">+ Add car</a>
+        </div>
+
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Brand</th>
+                            <th>Model</th>
+                            <th>RegistrationNumber</th>
+                            <th>Year</th>
+                            <th>Gearbox</th>
+                            <th>Fuel</th>
+                            <th>Seats</th>
+                            <th>PricePerDay</th>
+                            <th>Image</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for car in cars %}
+                        <tr>
+                            <td>{{ car.id }}</td>
+                            <td>{{ car.brand }}</td>
+                            <td>{{ car.model }}</td>
+                            <td>{{ car.registrationNumber }}</td>
+                            <td>{{ car.year }}</td>
+                            <td>{{ car.gearbox }}</td>
+                            <td>{{ car.fuel }}</td>
+                            <td>{{ car.seats }}</td>
+                            <td>{{ car.pricePerDay }}</td>
+                            <td class="small text-truncate" style="max-width: 120px;">{{ car.image }}</td>
+                            <td>{{ car.status }}</td>
+                            <td class="admin-actions">
+                                <a href="{{ path('app_car_show', {'id': car.id}) }}" class="text-primary">Show</a>
+                                <a href="{{ path('app_car_edit', {'id': car.id}) }}" class="text-secondary">Edit</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="12" class="text-center text-secondary py-4">No records found</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

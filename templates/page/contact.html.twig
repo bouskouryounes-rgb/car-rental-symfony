@@ -1,0 +1,127 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact & Support - AutoSym{% endblock %}
+
+{% block body %}
+<section class="page-section-sm">
+    <div class="container">
+        <div class="page-header text-center mx-auto mb-5" style="max-width: 42rem;">
+            <h1 class="section-title mb-3">Contact &amp; support</h1>
+            <p class="section-subtitle">
+                Questions about a booking, need to extend your rental, or want fleet advice?
+                Our local team is here to help.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <div class="content-card h-100">
+                    <h2 class="h5 mb-4">Get in touch</h2>
+
+                    <div class="mb-4">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">+212 5XX-XXXXXX</div>
+                        <div class="small text-secondary">Available 24/7 for active rentals</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="detail-label">WhatsApp</div>
+                        <div class="detail-value">+212 6XX-XXXXXX</div>
+                        <div class="small text-secondary">Fastest response for changes &amp; extensions</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">support@autosym.ma</div>
+                    </div>
+
+                    <div>
+                        <div class="detail-label">Head office</div>
+                        <div class="detail-value">Casablanca, Morocco</div>
+                        <div class="small text-secondary mt-1">
+                            Pickup locations also in Marrakech, Rabat &amp; Tangier
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="content-card">
+                    <h2 class="h5 mb-4">Send us a message</h2>
+                    {# Static form — wire to your backend when ready #}
+                    <form action="#" method="post" onsubmit="return false;">
+                        <div class="row gy-3">
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-uppercase text-secondary">Full name</label>
+                                <input type="text" name="name" class="form-control" placeholder="Your name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label small fw-semibold text-uppercase text-secondary">Email</label>
+                                <input type="email" name="email" class="form-control" placeholder="you@example.com">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold text-uppercase text-secondary">Subject</label>
+                                <select name="subject" class="form-select">
+                                    <option value="booking">Booking question</option>
+                                    <option value="extension">Extend my rental</option>
+                                    <option value="fleet">Fleet recommendation</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold text-uppercase text-secondary">Message</label>
+                                <textarea name="message" class="form-control" rows="5"
+                                          placeholder="How can we help you?"></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-accent">
+                                    Send message
+                                </button>
+                                <p class="small text-secondary mt-2 mb-0">
+                                    This form is a preview — connect it to your mail handler when ready.
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mx-auto">?</div>
+                        <h5 class="mb-2">Booking help</h5>
+                        <p class="small text-secondary mb-0">
+                            Not sure which car fits your trip? We will recommend the best option for your dates and route.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mx-auto">↻</div>
+                        <h5 class="mb-2">Changes &amp; extensions</h5>
+                        <p class="small text-secondary mb-0">
+                            Need to extend or modify an active rental? Reach us on WhatsApp for the fastest turnaround.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card h-100">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mx-auto">!</div>
+                        <h5 class="mb-2">Roadside assistance</h5>
+                        <p class="small text-secondary mb-0">
+                            24/7 support for breakdowns and emergencies anywhere in Morocco during your rental period.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

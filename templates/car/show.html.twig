@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Car Details - Admin{% endblock %}
+
+{% block body %}
+<section class="admin-section">
+    <div class="container">
+        <div class="page-header">
+            <div class="breadcrumb-nav mb-2">
+                <a href="{{ path('app_car_index') }}">Cars</a>
+                <span class="text-muted mx-1">/</span>
+                <span class="text-dark">{{ car.brand }} {{ car.model }}</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <h1 class="section-title mb-0">{{ car.brand }} {{ car.model }}</h1>
+                <div class="d-flex gap-2">
+                    <a href="{{ path('app_car_edit', {'id': car.id}) }}" class="btn btn-sm btn-accent-outline">Edit</a>
+                    <a href="{{ path('app_car_index') }}" class="btn btn-sm btn-outline-secondary">Back to list</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="admin-card">
+                    <table class="table admin-table mb-0">
+                        <tbody>
+                            <tr><th>Id</th><td>{{ car.id }}</td></tr>
+                            <tr><th>Brand</th><td>{{ car.brand }}</td></tr>
+                            <tr><th>Model</th><td>{{ car.model }}</td></tr>
+                            <tr><th>RegistrationNumber</th><td>{{ car.registrationNumber }}</td></tr>
+                            <tr><th>Year</th><td>{{ car.year }}</td></tr>
+                            <tr><th>Gearbox</th><td>{{ car.gearbox }}</td></tr>
+                            <tr><th>Fuel</th><td>{{ car.fuel }}</td></tr>
+                            <tr><th>Seats</th><td>{{ car.seats }}</td></tr>
+                            <tr><th>PricePerDay</th><td>{{ car.pricePerDay }} MAD</td></tr>
+                            <tr><th>Image</th><td class="small">{{ car.image }}</td></tr>
+                            <tr><th>Status</th><td>{{ car.status }}</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                {% if car.image %}
+                    <div class="admin-card overflow-hidden mb-3">
+                        <img src="{{ car.image }}" alt="{{ car.brand ~ ' ' ~ car.model }}" class="w-100" style="max-height: 240px; object-fit: cover;">
+                    </div>
+                {% endif %}
+                <div class="admin-form-card">
+                    {{ include('car/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

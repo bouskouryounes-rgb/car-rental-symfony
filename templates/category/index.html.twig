@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Categories - Admin{% endblock %}
+
+{% block body %}
+<section class="admin-section">
+    <div class="container">
+        <div class="page-header d-flex flex-wrap align-items-end justify-content-between gap-3">
+            <div>
+                <h1 class="section-title mb-2">Categories</h1>
+                <p class="section-subtitle mb-0">Manage vehicle categories.</p>
+            </div>
+            <a href="{{ path('app_category_new') }}" class="btn btn-accent btn-sm">+ Add category</a>
+        </div>
+
+        <div class="admin-card">
+            <div class="table-responsive">
+                <table class="table admin-table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for category in categories %}
+                        <tr>
+                            <td>{{ category.id }}</td>
+                            <td>{{ category.name }}</td>
+                            <td>{{ category.description }}</td>
+                            <td class="admin-actions">
+                                <a href="{{ path('app_category_show', {'id': category.id}) }}" class="text-primary">Show</a>
+                                <a href="{{ path('app_category_edit', {'id': category.id}) }}" class="text-secondary">Edit</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-secondary py-4">No records found</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
